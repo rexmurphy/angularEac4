@@ -7,8 +7,14 @@
     <nav class="nav">
       <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Inici</a>
       <a routerLink="/search" routerLinkActive="active" class="nav-link">Cerca</a>
-      <a routerLink="/favorites" routerLinkActive="active" class="nav-link">Preferits</a>
-      <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+      <a routerLink="/preferits" routerLinkActive="active" class="nav-link">Preferits</a>
+
+      @if (usuari$ | async; as usuari) {
+        <span class="nav-user">{{ usuari.nom }}</span>
+        <button (click)="logout()" class="btn-logout">Tancar sessió</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="nav-link">Iniciar sessió</a>
+      }
     </nav>
   </div>
 </header>

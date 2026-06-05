@@ -1,1 +1,37 @@
-<p>login works!</p>
+<div class="login-container">
+  <h2>Iniciar sessió</h2>
+
+  <form (ngSubmit)="enviarFormulari()" #loginForm="ngForm">
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        placeholder="admin@test.com"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="contrasenya">Contrasenya</label>
+      <input
+        id="contrasenya"
+        type="password"
+        [(ngModel)]="contrasenya"
+        name="contrasenya"
+        required
+        placeholder="1234"
+      />
+    </div>
+
+    @if (error) {
+      <div class="error-msg">{{ error }}</div>
+    }
+
+    <button type="submit" class="btn-primary">Entrar</button>
+
+  </form>
+</div>

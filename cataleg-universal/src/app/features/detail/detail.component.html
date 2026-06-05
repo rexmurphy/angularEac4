@@ -1,1 +1,40 @@
-<p>detail works!</p>
+<div class="container">
+
+  @if (loading) {
+    <div class="loading">Carregant detall...</div>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button (click)="goBack()" class="btn-primary">Tornar al llistat</button>
+    </div>
+  }
+
+  @if (item && !loading) {
+    <div class="detail">
+      <div class="detail-header">
+        <button (click)="goBack()" class="btn-back">← Tornar</button>
+        <span class="item-badge">ID: {{ item.id }}</span>
+      </div>
+
+      <h1>{{ item.title }}</h1>
+
+      <div class="detail-meta">
+        <span>Usuari ID: {{ item.userId }}</span>
+        <span>Element: {{ item.id }} / 100</span>
+      </div>
+
+      <div class="detail-content">
+        <h3>Descripció completa</h3>
+        <p>{{ item.body }}</p>
+      </div>
+
+      <div class="detail-actions">
+        <button (click)="goToPrevious()" [disabled]="itemId <= 1" class="btn-secondary">← Anterior</button>
+        <button (click)="goToNext()" [disabled]="itemId >= 100" class="btn-secondary">Següent →</button>
+      </div>
+    </div>
+  }
+
+</div>
